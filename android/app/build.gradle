@@ -78,13 +78,21 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.cameratest"
-    defaultConfig {
-        applicationId "com.cameratest"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
-    }
+         defaultConfig {
+            applicationId "com.cameratest"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            versionCode 1
+            versionName "1.0"
+
+            // ← Agregar esto:
+            externalNativeBuild {
+                cmake {
+                    cppFlags "-frtti -fexceptions"
+                    arguments "-DANDROID_STL=c++_shared"
+                }
+            }
+        }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')

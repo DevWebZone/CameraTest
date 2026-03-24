@@ -68,10 +68,12 @@ function App() {
       </View>
 
       {isCameraOpen && hasCameraPermission ? (
-        <View style={styles.previewContainer}>
-          <AndroidCameraPreview style={styles.preview} />
-        </View>
-      ) : null}
+  <View style={styles.previewContainer}>
+    <AndroidCameraPreview
+      style={{width: '100%', height: '100%'}}
+    />
+  </View>
+) : null}
     </SafeAreaView>
   );
 }
@@ -98,15 +100,17 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   previewContainer: {
-    flex: 1,
-    margin: 16,
-    borderRadius: 12,
-    overflow: 'hidden',
-    backgroundColor: '#000000',
-  },
-  preview: {
-    flex: 1,
-  },
+  flex: 1,
+  margin: 16,
+  borderRadius: 12,
+  overflow: 'hidden',
+  backgroundColor: '#ff0000',
+  minHeight: 300,
+},
+preview: {
+  width: '100%',
+  height: '100%',
+},
 });
 
 export default App;
